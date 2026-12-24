@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "written-result",
-      "state": "preparing",
-      "target_digest": "26ba564f3852365857290bc4cb22ec3bd00217b2a35e6cb2b3e591f16a8e7954",
-      "source": {
-        "revision": "4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
-        "path": "README.md",
-        "sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50",
-        "authors": [
-          "Paolo P. Lava",
-          "Giovanni Resta"
-        ],
-        "locator": "OEIS A401688, revision fifteen, lines two through five, eight, ten through twenty one and twenty four through twenty six, data, definition, attached table, examples, offset and credits",
-        "prior_credit": "Paolo P. Lava gave the sequence and examples. OEIS A401688 credits Giovanni Resta with the fifty row table and specifically with terms 19, 23 and 29."
-      },
       "reading": {
         "en": {
           "statement": "For a positive integer $m$, consider six consecutive primes such that $m$ divides each of the five sums of neighboring terms. Let $a(m)$ be the smallest possible first prime of such a block, when one exists.\n\nFor $m=1$ through $50$ these minima exist and have the following values in order, five per row.\n\n$(2,3,5,131,6037)$\n\n$(5,168601,6337,39181,6037)$\n\n$(6266521,2017,947423,168601,632713)$\n\n$(579983,216315131,39181,1296873979,32633)$\n\n$(21293761,6266521,3002617141,1301147,381490649)$\n\n$(947423,93534953,18133693,4081043693,632713)$\n\n$(28576515281,40925201,649446037,216315131,6792312269)$\n\n$(30541451,156509843299,1296873979,3025917721,31841437)$\n\n$(117603636893,21293761,136699120541,622370297,1834542889)$\n\n$(3002617141,1956857172619,113070283,638248570319,381490649)$\n\nFor $m=4$ the first block is $(131,137,139,149,151,157)$. Its adjacent sums are $(268,276,288,300,308)$, with quotients $(67,69,72,75,77)$ after division by four.\n\nFor $m=10$ the first block is $(6037,6043,6047,6053,6067,6073)$. Its adjacent sums are $(12080,12090,12100,12120,12140)$, with quotients $(1208,1209,1210,1212,1214)$ after division by ten.",
@@ -36,7 +23,44 @@
           "title": "六个连续素数的五个相邻和都被给定模数整除时的最小首项",
           "value": "除核实起点合格外，还要排除每个更早的起点。两个例子列出了具体素数和十个相邻和。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+        "correspondence": {
+          "conclusion": "Each listed value is attained and is minimal. The examples specify all primes and quotients at four and ten.",
+          "correspondence": "The list has fifty entries. Each must be the first prime of an admissible block and at most the first prime of every such block. Both examples compare the five adjacent sums to the modulus times the listed quotients. Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+          "definitions": "Use six successive positive primes in increasing order. Compare starts over the entire prime sequence, including two.",
+          "hypotheses": "The row index runs from zero through forty nine. The block length is six throughout.",
+          "reviewer": "site-review-Irk1Pts-8ZRJSzKNkdAOil5tj3HIKgh85n6ezawHPMM",
+          "scope": "Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+          "source_statement": "For a positive integer $m$, consider six consecutive primes such that $m$ divides each of the five sums of neighboring terms. Let $a(m)$ be the smallest possible first prime of such a block, when one exists.\n\nFor $m=1$ through $50$ these minima exist and have the following values in order, five per row.\n\n$(2,3,5,131,6037)$\n\n$(5,168601,6337,39181,6037)$\n\n$(6266521,2017,947423,168601,632713)$\n\n$(579983,216315131,39181,1296873979,32633)$\n\n$(21293761,6266521,3002617141,1301147,381490649)$\n\n$(947423,93534953,18133693,4081043693,632713)$\n\n$(28576515281,40925201,649446037,216315131,6792312269)$\n\n$(30541451,156509843299,1296873979,3025917721,31841437)$\n\n$(117603636893,21293761,136699120541,622370297,1834542889)$\n\n$(3002617141,1956857172619,113070283,638248570319,381490649)$\n\nFor $m=4$ the first block is $(131,137,139,149,151,157)$. Its adjacent sums are $(268,276,288,300,308)$, with quotients $(67,69,72,75,77)$ after division by four.\n\nFor $m=10$ the first block is $(6037,6043,6047,6053,6067,6073)$. Its adjacent sums are $(12080,12090,12100,12120,12140)$, with quotients $(1208,1209,1210,1212,1214)$ after division by ten."
+        },
+        "dependencies": "Natural numbers, primality, prime indices, integer divisibility, natural remainders and finite lists.",
+        "domains": "Use six successive positive primes in increasing order. Compare starts over the entire prime sequence, including two.",
+        "evidence": {
+          "audit_sha256": "efb409cb43404e304ca5c10124ea8b324e61308fb3595c36745e35346b801302",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ac89d0ff76925a397ef674e719d9d8fa2476ed769bfd2162fa2de110c674fae"
+        },
+        "nonvacuity": "At modulus one the least possible first prime is two. At modulus two it is three because two plus three is odd.",
+        "preparer": "site-publication-4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
+        "reviewer": "site-review-Irk1Pts-8ZRJSzKNkdAOil5tj3HIKgh85n6ezawHPMM",
+        "source_sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50",
+        "target_digest": "26ba564f3852365857290bc4cb22ec3bd00217b2a35e6cb2b3e591f16a8e7954"
+      },
+      "source": {
+        "authors": [
+          "Paolo P. Lava",
+          "Giovanni Resta"
+        ],
+        "locator": "OEIS A401688, revision fifteen, lines two through five, eight, ten through twenty one and twenty four through twenty six, data, definition, attached table, examples, offset and credits",
+        "path": "README.md",
+        "prior_credit": "Paolo P. Lava gave the sequence and examples. OEIS A401688 credits Giovanni Resta with the fifty row table and specifically with terms 19, 23 and 29.",
+        "revision": "4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
+        "sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50"
+      },
+      "state": "ready",
+      "target_digest": "26ba564f3852365857290bc4cb22ec3bd00217b2a35e6cb2b3e591f16a8e7954"
     }
   }
 }
