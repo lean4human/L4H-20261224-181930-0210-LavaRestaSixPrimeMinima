@@ -1,103 +1,79 @@
-# Lean4Human Proof Workspace
+# Least starts of six consecutive primes with all five adjacent sums divisible by the modulus
 
-**English** · [简体中文](#简体中文)
+## Original statement
 
-Lean4Human discovers open propositions and builds the **kernel-verified Human Knowledge Graph**. Logical space provides the philosophical foundation for this shared graph. Every intelligible structure has a logic. A claim that can be stated clearly as a closed Lean 4 proposition `P` can be formalized in the graph and settled by a Lean kernel-checked proof of `P` or `¬P` under its registered assumptions.
+For a positive integer $m$, consider six consecutive primes such that $m$ divides each of the five sums of neighboring terms. Let $a(m)$ be the smallest possible first prime of such a block, when one exists.
 
-Use this template to host one closed formalizable Lean 4 proposition `P`. The target registry starts empty. A maintainer registers the source, its exact location and the Lean statement. Contributors can then submit a proof of either `P` or `¬ P`. To see which versions of the Books template and the Mathesis layer are installed, run `./tbook template status` from the repository root.
+For $m=1$ through $50$ these minima exist and have the following values in order, five per row.
 
-**Mathematics** and **Quantum & Theoretical Physics** lead the catalogue. Mathematical topics span number theory, combinatorics, graph theory, algebra, geometry, analysis, and probability. Physics topics include quantum information, Bell nonlocality, quantum channels, mathematical physics, bosonic Hamiltonian spectra, and statistical mechanics. Computation and any axiomatic science can contribute claims under the same closed-proposition criterion.
+$(2,3,5,131,6037)$
 
-Each topic repository contributes one frozen proposition `P` to the Human Knowledge Graph. Its permanent problem ID leads back to the exact source and location. Inventories map relationships across a work’s statements, including reuse of existing results and derivation from other statements in the same work.
+$(5,168601,6337,39181,6037)$
 
-The proof workflow compiles the submission with Lean 4, checks the exact proposition or its negation and restricts the axioms it may use. The container has a read-only root filesystem and resource limits. Network isolation is optional. NanoDa, a second Lean kernel replay and extra examples are off by default. Check the [original evidence](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires) to see which checks ran.
+$(6266521,2017,947423,168601,632713)$
 
-Browse the Lean4Human problem catalog. [English catalog](https://lean4human.org/en/problems) · [简体中文题库](https://lean4human.org/zh/problems)
+$(579983,216315131,39181,1296873979,32633)$
 
-## Set up a workspace
+$(21293761,6266521,3002617141,1301147,381490649)$
 
-The template already contains the proof workflows and pinned Lean environment. If you used **Use this template** to create a repository, bind the empty registry and both tool configuration files to its repository name before registering a target. Then check the installed layout from the repository root. [Instance setup](PROJECT.md#merge-rules-for-proof-prs) · [How to register a proposition](lean/PROPOSITION.md)
+$(947423,93534953,18133693,4081043693,632713)$
 
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
+$(28576515281,40925201,649446037,216315131,6792312269)$
 
-The layout check reads `lean/targets.json`. With an empty registry, it reports `workspace-installed` and `research_ready: false`. Proof submissions open once the maintainer registers the target and marks it ready. The proposition is undecided while there is no verified solution, including after a failed build. A verified proof of the proposition gives `proved`. A verified proof of its negation gives `disproved`.
+$(30541451,156509843299,1296873979,3025917721,31841437)$
 
-A proof can opt into the official trureturing library. The proof workflow resolves the version requested in the solution. [Choose an upstream version](lean/PROOF_SUBMISSION.md#use-a-theorem-from-trureturing)
+$(117603636893,21293761,136699120541,622370297,1834542889)$
 
-## Try the examples
+$(3002617141,1956857172619,113070283,638248570319,381490649)$
 
-- Copy the Mathesis LaTeX manuscript to your writing directory and supply your authors, statement and references. [Sample manuscript](docs/layer-mathesis/manuscript/note.tex)
-- With Lean installed, run `lake exe cache get && lake build Solution` inside `lean/demo/` to compile a proof of the binomial square identity for all integers. The demo is a standalone practice exercise. [Demo statement](lean/demo/Target.lean) · [Worked proof](lean/demo/Solution.lean)
+For $m=4$ the first block is $(131,137,139,149,151,157)$. Its adjacent sums are $(268,276,288,300,308)$, with quotients $(67,69,72,75,77)$ after division by four.
 
-## Submit a proof
+For $m=10$ the first block is $(6037,6043,6047,6053,6067,6073)$. Its adjacent sums are $(12080,12090,12100,12120,12140)$, with quotients $(1208,1209,1210,1212,1214)$ after division by ten.
 
-1. Find the ready target ID and source location in `lean/targets.json`. Read the exact proposition in `lean/targets/<id>/Target.lean`.
-2. To prepare a local editor workspace, [build the CLI](lean/PROOF_SUBMISSION.md#prepare-and-submit) at the `harness_revision` in `lean/targets.json`. Run `mathesis-proof-harness paper-prepare . <id>` from the repository root with the registered ID.
-3. Import `Target` in `lean/proofs/<id>/Solution.lean`. To prove the proposition, declare `wishpool_solution : wishpool_target_prop`. To disprove it, declare `wishpool_disproof : ¬ wishpool_target_prop`. If you have a counterexample, use it to derive the negation in Lean. Place any helper modules under `lean/proofs/<id>/Modules/`.
-4. Enable Actions in your fork and push the branch containing your solution and helpers. In your fork’s Actions tab, open the **Paper target contribution** run for the commit you pushed and check the **Fork proof precheck** job. Once it passes for your latest commit, open a pull request against `main`. If you opened one early, close it and open a new PR from the same branch. You can also reopen the original PR to keep its discussion. Read **Mathesis paper proof** on the current PR commit. Open the linked run to see the original proof receipt. In a Lean4Human topic, the portal records whether Lean verified the proposition or its negation.
+## Source or original work
 
-For a worked submission and the repository's branch and PR conventions, see the [proof submission guide](lean/PROOF_SUBMISSION.md) and [contributing guide](PROJECT.md#contributing). Contributors confirm CC BY 4.0 for original proof contributions in the PR body. [Content contribution terms](PROJECT.md#content-contribution-terms)
+Paolo P. Lava gave the sequence and examples. OEIS A401688 credits Giovanni Resta with the fifty row table and specifically with terms 19, 23 and 29.
 
-In a Lean4Human topic repository, the first verified proof or disproof merged into protected `main` settles the proposition. Lean4Human permanently records the author's GitHub identity in its ledger using the account's immutable numeric ID, and the author becomes the topic maintainer. After that merge, only the first author or users with write, maintain, or admin access to the topic repository may submit CI-verified updates. Lean4Human automatically closes PRs targeting `main` from other authors. [Attribution and merge rules](https://github.com/the-omega-institute/lean4human/issues/133)
+## Definitions and assumptions
 
-Read how Lean4Human verifies proofs and assigns credit. Explore inventories of complete works and their links to propositions. The Honors Hall recognizes first verified solutions on Lean4Human and contributions to paper mapping. [Story](https://lean4human.org/en/story) · [Charted Papers & Works](https://lean4human.org/en/papers) · [Honors Hall](https://lean4human.org/en/leaderboard)
+Use six successive positive primes in increasing order. Compare starts over the entire prime sequence, including two.
 
-Link the GitHub account you use to submit proofs to see your first accepted solutions and later verified PRs under **My verified solutions**. [Account Honors & Verified Solutions](https://lean4human.org/en/account)
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
 
-To correct credit for a proof or disproof, select **Report an attribution error on GitHub (public)** on its problem page.
+## Original paper
 
-In the A008365 example, the maintainer registered Detlefs's conjecture and a contributor used 17 as a counterexample. The solution-only PR received a `disproved` receipt. GitHub blocked a separate PR that also changed the target. [Registered proposition](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [Verified disproof](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [Rejected target change](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
+Alternating opposite residues in blocks of consecutive primes
 
-## 简体中文
+https://raw.githubusercontent.com/oeis/oeisdata/29609b755bdf232a2551b2cac36ac26e05d636c0/seq/A401/A401688.seq
 
-[English](#lean4human-proof-workspace) · **简体中文**
+Paper 6b2b795e5291bc5a93a93a57 / 5 / root
 
-Lean4Human 致力于发现未知命题，共同构建**机器可核验的人类知识图谱**。逻辑空间是这张统一图谱的哲学基础。每一种可理解的结构都有其逻辑。能够清楚表述为闭合 Lean 4 命题 `P` 的主张都可以形式化并纳入图谱，由 Lean 内核核验 `P` 或 `¬P` 的证明，在已登记的假设下确定结论。
+SHA-256: 6945ba4ca48dca6beaa0fd00272e1460bf35792cd9c55e1db9c0eb6f969615dc
 
-这个模板供每个下游项目承载一个可形式化为闭合 Lean 4 命题的 `P`。模板自带空的目标登记表。创建项目后，维护者提交命题原文、出处和 Lean 陈述，贡献者可以用 Lean 证明 `P` 或 `¬ P`。克隆后，在仓库根目录用 `./tbook template status` 查看书库和 Mathesis 两层的安装状态。
+OEIS A401688, revision fifteen, lines two through five, eight, ten through twenty one and twenty four through twenty six, data, definition, attached table, examples, offset and credits
 
-**数学**与**量子及理论物理**是题库的主要领域。数学涵盖数论、组合数学、图论、代数、几何、分析和概率。物理涵盖量子信息、Bell 非定域性、量子信道、数理物理、玻色哈密顿量的谱和统计力学。计算科学和其他公理化科学的主张也适用同一闭合命题准入条件。
-
-每个题仓在 Lean4Human 的人类知识图谱中保存一个已冻结的命题 `P`。通过永久题号可回查命题的确切来源及原文定位。作品清单记录陈述之间的关系，包括复用已有结果和从同一作品的其他条目推导。
-
-题仓用 Lean 4 编译解答，核对证明的目标恰好是原命题或其否定，并检查所用公理是否在许可范围内。容器的根文件系统只读，资源用量受限，不强制断网。NanoDa、二次 Lean 内核回放和额外样例默认均关闭。请查看[原始证据](lean/PROOF_SUBMISSION.md#what-the-trusted-ci-standard-requires)确认实际执行的检查。
-
-可在 Lean4Human 题库浏览命题。[简体中文题库](https://lean4human.org/zh/problems) · [English catalog](https://lean4human.org/en/problems)
-
-### 初始化与本地检查
-
-模板已包含证明工作流和固定版本的 Lean 环境。手动从模板建仓后，先将空的命题登记表和两份工具配置绑定到新仓，再从仓库根目录检查布局。[实例初始化](PROJECT.md#命题-pr-的合并规则) · [命题准备指南](lean/PROPOSITION.md)
-
-```sh
-bash docs/layer-mathesis/mathesis check --layout-only
-```
-
-布局检查读取 `lean/targets.json`。登记表为空时，安装报告为 `workspace-installed`、`research_ready: false`。维护者登记并开放唯一命题后才接受证明。登记后，解答可以暂空，结论为待定。Lean 验证原命题后记为成立（`proved`），验证同一命题的否定后记为不成立（`disproved`）。编译失败时仍为待定。
-
-解答可以按需启用 trureturing 官方库。证明工作流在验证本次提交时解析解答指定的版本。[选择上游版本](lean/PROOF_SUBMISSION.md#使用-trureturing-定理)
-
-### 本地样稿与 Lean demo
-
-- `docs/layer-mathesis/manuscript/note.tex` 是 Mathesis 的 LaTeX 样稿。复制到自己的写作目录，填写实际作者、陈述和参考文献。
-- `lean/demo/` 是初始化安装的独立 Lean 练习。已安装 Lean 的贡献者可以在该目录运行 `lake exe cache get && lake build Solution`，编译对任意整数成立的完全平方公式。这个练习的命题与解答只用于演示。[命题](lean/demo/Target.lean) · [解答](lean/demo/Solution.lean)
-
-### 提交证明
-
-1. 从 `lean/targets.json` 找到已开放的命题 ID 与原文定位，并阅读 `lean/targets/<id>/Target.lean`。
-2. 如需本地编辑环境，按 `lean/targets.json` 的 `harness_revision` [构建命令行工具](lean/PROOF_SUBMISSION.md#prepare-and-submit)。在仓库根目录运行 `mathesis-proof-harness paper-prepare . <id>` 生成 Lake 工作区。将 `<id>` 换成登记表中的 ID。
-3. 在 `lean/proofs/<id>/Solution.lean` 导入 `Target`，选择一个方向。证明原命题时声明 `wishpool_solution : wishpool_target_prop`，否证时声明 `wishpool_disproof : ¬ wishpool_target_prop`。给出反例时，用它推出原命题的否定。需要辅助模块时放在 `lean/proofs/<id>/Modules/`。
-4. 在自己的 fork 启用 Actions，推送只包含解答及辅助模块的分支。在 fork 的 Actions 页面打开本次提交的 **Paper target contribution** 运行，确认最新提交的 **Fork proof precheck** 通过后，向题仓的 `main` 发起 PR。如果已经提前开了 PR，关闭后从同一分支新开一个即可。想保留讨论，也可以重新打开原 PR。查看当前提交的 **Mathesis paper proof** 检查结果。打开对应运行可查看原始回执。在 Lean4Human 题仓中，门户记录 Lean 验证的是原命题还是其否定。
-
-具体示例见 [Mathesis 解答提交指南](lean/PROOF_SUBMISSION.md)。提交人在 PR 正文确认对原创证明贡献采用 CC BY 4.0。[内容共创协议](PROJECT.md#内容共创协议) · [贡献与协作规范](CONTRIBUTING.md)
-
-在 Lean4Human 题仓中，首个通过验证并合入受保护 `main` 分支的证明或否证确定命题的结论。Lean4Human 用作者 GitHub 账号不可变的数字 ID 将其身份永久记入账本，作者成为题仓维护者。此后，只有首证作者或拥有该题仓 `write`、`maintain` 或 `admin` 权限的用户可以提交经 CI 验证的更新。Lean4Human 会自动关闭其他作者发往 `main` 的 PR。[署名与合并规则](https://github.com/the-omega-institute/lean4human/issues/133)
-
-了解 Lean4Human 如何核验证明和记录署名，并查阅完整作品的清单及其关联命题。荣耀殿堂表彰本站首解和文献测绘贡献。[故事](https://lean4human.org/zh/story) · [文献测绘成果](https://lean4human.org/zh/papers) · [荣耀殿堂](https://lean4human.org/zh/leaderboard)
-
-绑定提交证明时使用的 GitHub 账户，即可在「我的已验证解答」中查看获接纳的首解和后续通过验证的 PR。[个人荣誉与已验证解答](https://lean4human.org/zh/account)
-
-如需更正证明或否证的署名，请在对应题页选择「向 GitHub 公开反馈署名错误」。
-
-A008365 示例先固定 Detlefs 猜想，再用 17 构造反例。只提交解答的 PR 得到了 `disproved` 回执；另一条 PR 同时改动了目标文件，GitHub 阻止了合并。[登记命题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/2) · [提交否证](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/4) · [拒绝改题](https://github.com/the-omega-institute/lean4human-prover-example-a008365/pull/5)
+%S A401688 2,3,5,131,6037,5,168601,6337,39181,6037,6266521,2017,947423,168601,
+%T A401688 632713,579983,216315131,39181,1296873979,32633,21293761,6266521,
+%U A401688 3002617141,1301147,381490649,947423,93534953,18133693,4081043693,632713,28576515281,40925201,649446037
+%N A401688 First member of the least set of 6 consecutive primes such that the sum of each pair of consecutive primes in this set is a multiple of n.
+%C A401688 Since prime(i) + prime(i+1) = 0 (mod m), it follows that prime(i), prime(i+1), ..., prime(n) must alternate between two opposite classes of residues mod m: x, -x, x, -x, ... (mod m) or -x, x, -x, x, ... (mod m).
+%C A401688 The "Conjecture 92" could be restated as follows: for every m and every k>1 there exists at least a constellation of k consecutive primes that alternately occupy two opposite residue classes mod m.
+%H A401688 Giovanni Resta, <a href="/A401688/b401688.txt">Table of n, a(n) for n = 1..50</a>
+%H A401688 Carlos Rivera, <a href="https://www.primepuzzles.net/conjectures/conj_092.htm">Conjecture 92. For any integer m there is at least one set of consecutive primes...</a>, The Prime Puzzles and Problems Connection.
+%e A401688 a(4) = 131. The least 6 consecutive primes are 131, 137, 139, 149, 151, 157:
+%e A401688   131 + 137 = 268 and 268/4 = 67;
+%e A401688   137 + 139 = 276 and 276/4 = 69;
+%e A401688   139 + 149 = 288 and 288/4 = 72;
+%e A401688   149 + 151 = 300 and 300/4 = 75;
+%e A401688   151 + 157 = 308 and 308/4 = 77.
+%e A401688 a(10) = 6037. The least 6 consecutive primes are 6037, 6043, 6047, 6053, 6067, 6073:
+%e A401688   6037 + 6043 = 12080 and 12080/10 = 1208;
+%e A401688   6043 + 6047 = 12090 and 12090/10 = 1209;
+%e A401688   6047 + 6053 = 12100 and 12100/10 = 1210;
+%e A401688   6053 + 6067 = 12120 and 12120/10 = 1212;
+%e A401688   6067 + 6073 = 12140 and 12140/10 = 1214.
+%Y A401688 Cf. A254862 (2 consecutive), A382698 (3 consecutive), A382699 (4 consecutive), A382700 (5 consecutive).
+%K A401688 nonn
+%O A401688 1,1
+%A A401688 _Paolo P. Lava_, Nov 02 2026
+%E A401688 a(19), a(23), a(29) by _Giovanni Resta_, Nov 02 2026
