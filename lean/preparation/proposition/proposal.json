@@ -1,0 +1,166 @@
+{
+  "clauses": [
+    {
+      "excerpt": "consecutive primes",
+      "id": "primes",
+      "lean_fragment": "Nat.nth Nat.Prime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "prime(i) + prime(i+1)",
+      "id": "next",
+      "lean_fragment": "lavaPrime (i + j) + lavaPrime (i + j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "= 0 (mod m)",
+      "id": "modulus",
+      "lean_fragment": "m ∣ lavaPrime (i + j) + lavaPrime (i + j + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "First member of the least set",
+      "id": "least",
+      "lean_fragment": "p ≤ lavaPrime i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "First member",
+      "id": "exists",
+      "lean_fragment": "lavaPrime i = p ∧ lavaSums m 6 i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6 consecutive primes",
+      "id": "length",
+      "lean_fragment": "lavaSums m 6 i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2,3,5,131,6037",
+      "id": "prefix",
+      "lean_fragment": "[2,3,5,131,6037",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "632713,579983,216315131",
+      "id": "middle",
+      "lean_fragment": "632713,579983,216315131",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "28576515281,40925201,649446037",
+      "id": "last",
+      "lean_fragment": "28576515281,40925201,649446037",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Table of n, a(n) for n = 1..50",
+      "id": "rows",
+      "lean_fragment": "i < 50",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "%O A401688 1,1",
+      "id": "index",
+      "lean_fragment": "lavaLeast (i + 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "131, 137, 139, 149, 151, 157",
+      "id": "four",
+      "lean_fragment": "lavaExample 4 [131,137,139,149,151,157]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "268/4 = 67",
+      "id": "fourdiv",
+      "lean_fragment": "[67,69,72,75,77]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "6037, 6043, 6047, 6053, 6067, 6073",
+      "id": "ten",
+      "lean_fragment": "lavaExample 10 [6037,6043,6047,6053,6067,6073]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "12140/10 = 1214",
+      "id": "tendiv",
+      "lean_fragment": "[1208,1209,1210,1212,1214]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "300/4 = 75",
+      "id": "products",
+      "lean_fragment": "qs.map (fun q => m * q)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
+  "reading": {
+    "en": {
+      "contribution": "The minimum requires excluding every earlier start. The two examples specify the actual prime blocks and all ten sums.",
+      "credit": "Paolo P. Lava gave the sequence and examples. OEIS A401688 credits Giovanni Resta with the fifty row table and specifically with terms 19, 23 and 29.",
+      "motivation": "Different moduli can lead to the same first block. What is the earliest starting prime for each of the first fifty moduli?",
+      "statement": "For a positive integer $m$, consider six consecutive primes such that $m$ divides each of the five sums of neighboring terms. Let $a(m)$ be the smallest possible first prime of such a block, when one exists.\n\nFor $m=1$ through $50$ these minima exist and have the following values in order, five per row.\n\n$(2,3,5,131,6037)$\n\n$(5,168601,6337,39181,6037)$\n\n$(6266521,2017,947423,168601,632713)$\n\n$(579983,216315131,39181,1296873979,32633)$\n\n$(21293761,6266521,3002617141,1301147,381490649)$\n\n$(947423,93534953,18133693,4081043693,632713)$\n\n$(28576515281,40925201,649446037,216315131,6792312269)$\n\n$(30541451,156509843299,1296873979,3025917721,31841437)$\n\n$(117603636893,21293761,136699120541,622370297,1834542889)$\n\n$(3002617141,1956857172619,113070283,638248570319,381490649)$\n\nFor $m=4$ the first block is $(131,137,139,149,151,157)$. Its adjacent sums are $(268,276,288,300,308)$, with quotients $(67,69,72,75,77)$ after division by four.\n\nFor $m=10$ the first block is $(6037,6043,6047,6053,6067,6073)$. Its adjacent sums are $(12080,12090,12100,12120,12140)$, with quotients $(1208,1209,1210,1212,1214)$ after division by ten.",
+      "title": "Least starts of six consecutive primes with all five adjacent sums divisible by the modulus"
+    },
+    "zh": {
+      "contribution": "除核实起点合格外，还要排除每个更早的起点。两个例子列出了具体素数和十个相邻和。",
+      "credit": "Paolo P. Lava 给出数列和例子。OEIS A401688 将五十项附表署给 Giovanni Resta，并特别注明第 19、23 和 29 项由他给出。",
+      "motivation": "不同模数可以对应同一段素数。对前五十个模数，最早的一段分别从哪个素数开始？",
+      "statement": "给定正整数 $m$，取六个连续素数，要求五个相邻两项之和都能被 $m$ 整除。若存在这样的数列，记其首项的最小可能值为 $a(m)$。\n\n当 $m$ 从 $1$ 取到 $50$ 时，最小值均存在。按模数递增排列，每行五项，依次为\n\n$(2,3,5,131,6037)$\n\n$(5,168601,6337,39181,6037)$\n\n$(6266521,2017,947423,168601,632713)$\n\n$(579983,216315131,39181,1296873979,32633)$\n\n$(21293761,6266521,3002617141,1301147,381490649)$\n\n$(947423,93534953,18133693,4081043693,632713)$\n\n$(28576515281,40925201,649446037,216315131,6792312269)$\n\n$(30541451,156509843299,1296873979,3025917721,31841437)$\n\n$(117603636893,21293761,136699120541,622370297,1834542889)$\n\n$(3002617141,1956857172619,113070283,638248570319,381490649)$\n\n当 $m=4$ 时，最早的一段为 $(131,137,139,149,151,157)$。相邻两项之和依次是 $(268,276,288,300,308)$，除以四的商依次是 $(67,69,72,75,77)$。\n\n当 $m=10$ 时，最早的一段为 $(6037,6043,6047,6053,6067,6073)$。相邻两项之和依次是 $(12080,12090,12100,12120,12140)$，除以十的商依次是 $(1208,1209,1210,1212,1214)$。",
+      "title": "六个连续素数的五个相邻和都被给定模数整除时的最小首项"
+    }
+  },
+  "repository": "lean4human/L4H-20261224-181930-0210-LavaRestaSixPrimeMinima",
+  "review_scope": {
+    "boundary_cases": "Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+    "correspondence": {
+      "conclusion": "Each listed value is attained and is minimal. The examples specify all primes and quotients at four and ten.",
+      "correspondence": "The list has fifty entries. Each must be the first prime of an admissible block and at most the first prime of every such block. Both examples compare the five adjacent sums to the modulus times the listed quotients. Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+      "definitions": "Use six successive positive primes in increasing order. Compare starts over the entire prime sequence, including two.",
+      "hypotheses": "The row index runs from zero through forty nine. The block length is six throughout.",
+      "reviewer": "site-review-Irk1Pts-8ZRJSzKNkdAOil5tj3HIKgh85n6ezawHPMM",
+      "scope": "Table position zero corresponds to modulus one. The bound includes modulus fifty. All starts are compared by their first prime.",
+      "source_statement": "For a positive integer $m$, consider six consecutive primes such that $m$ divides each of the five sums of neighboring terms. Let $a(m)$ be the smallest possible first prime of such a block, when one exists.\n\nFor $m=1$ through $50$ these minima exist and have the following values in order, five per row.\n\n$(2,3,5,131,6037)$\n\n$(5,168601,6337,39181,6037)$\n\n$(6266521,2017,947423,168601,632713)$\n\n$(579983,216315131,39181,1296873979,32633)$\n\n$(21293761,6266521,3002617141,1301147,381490649)$\n\n$(947423,93534953,18133693,4081043693,632713)$\n\n$(28576515281,40925201,649446037,216315131,6792312269)$\n\n$(30541451,156509843299,1296873979,3025917721,31841437)$\n\n$(117603636893,21293761,136699120541,622370297,1834542889)$\n\n$(3002617141,1956857172619,113070283,638248570319,381490649)$\n\nFor $m=4$ the first block is $(131,137,139,149,151,157)$. Its adjacent sums are $(268,276,288,300,308)$, with quotients $(67,69,72,75,77)$ after division by four.\n\nFor $m=10$ the first block is $(6037,6043,6047,6053,6067,6073)$. Its adjacent sums are $(12080,12090,12100,12120,12140)$, with quotients $(1208,1209,1210,1212,1214)$ after division by ten."
+    },
+    "dependencies": "Natural numbers, primality, prime indices, integer divisibility, natural remainders and finite lists.",
+    "domains": "Use six successive positive primes in increasing order. Compare starts over the entire prime sequence, including two.",
+    "nonvacuity": "At modulus one the least possible first prime is two. At modulus two it is three because two plus three is odd.",
+    "preparer": "site-publication-4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
+    "reviewer": "site-review-Irk1Pts-8ZRJSzKNkdAOil5tj3HIKgh85n6ezawHPMM",
+    "source_sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50",
+    "target_digest": "26ba564f3852365857290bc4cb22ec3bd00217b2a35e6cb2b3e591f16a8e7954"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paolo P. Lava",
+      "Giovanni Resta"
+    ],
+    "locator": "OEIS A401688, revision fifteen, lines two through five, eight, ten through twenty one and twenty four through twenty six, data, definition, attached table, examples, offset and credits",
+    "path": "README.md",
+    "prior_credit": "Paolo P. Lava gave the sequence and examples. OEIS A401688 credits Giovanni Resta with the fifty row table and specifically with terms 19, 23 and 29.",
+    "revision": "4a919e1c18ada02b42bdb09e3cdfdab7c4889ff4",
+    "sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50"
+  },
+  "source_digest": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50",
+  "sources": {
+    "README.md": {
+      "sha256": "605b977dd74cb298bde0147aa7cea5cbab9011090d2797b81e767b0408a88a50"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Nat.Prime.Defs\nimport Mathlib.Data.Nat.Nth\n\nnoncomputable def lavaPrime (i : ℕ) : ℕ := Nat.nth Nat.Prime i\n\ndef lavaSums (m k i : ℕ) : Prop :=\n  ∀ j : ℕ, j + 1 < k → m ∣ lavaPrime (i + j) + lavaPrime (i + j + 1)\n\ndef lavaLeast (m p : ℕ) : Prop :=\n  (∃ i : ℕ, lavaPrime i = p ∧ lavaSums m 6 i) ∧\n  ∀ i : ℕ, lavaSums m 6 i → p ≤ lavaPrime i\n\ndef lavaExample (m : ℕ) (ps qs : List ℕ) : Prop :=\n  ∃ i : ℕ, lavaLeast m (lavaPrime i) ∧\n    (List.range 6).map (fun j => lavaPrime (i + j)) = ps ∧\n    (List.range 5).map (fun j => lavaPrime (i + j) + lavaPrime (i + j + 1)) =\n      qs.map (fun q => m * q)\n\ndef lavaTable : List ℕ :=\n  [2,3,5,131,6037,5,168601,6337,39181,6037,6266521,2017,947423,168601,632713,579983,216315131,39181,1296873979,32633,21293761,6266521,3002617141,1301147,381490649,947423,93534953,18133693,4081043693,632713,28576515281,40925201,649446037,216315131,6792312269,30541451,156509843299,1296873979,3025917721,31841437,117603636893,21293761,136699120541,622370297,1834542889,3002617141,1956857172619,113070283,638248570319,381490649]\n\ndef wishpool_target_prop : Prop :=\n  (∀ i : ℕ, i < 50 → lavaLeast (i + 1) (lavaTable[i]?.getD 0)) ∧\n  lavaExample 4 [131,137,139,149,151,157] [67,69,72,75,77] ∧\n  lavaExample 10 [6037,6043,6047,6053,6067,6073] [1208,1209,1210,1212,1214]\n",
+    "state": "preparing",
+    "target_digest": "26ba564f3852365857290bc4cb22ec3bd00217b2a35e6cb2b3e591f16a8e7954"
+  },
+  "target_id": "proposition"
+}
